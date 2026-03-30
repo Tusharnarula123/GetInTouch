@@ -112,7 +112,7 @@ function AnimatedTitle({ children }: { children: React.ReactNode }) {
       className="mb-6 max-w-3xl text-3xl font-semibold tracking-tight text-foreground md:text-5xl"
       initial={{ opacity: 0, y: 24 }}
       animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] as const }}
     >
       {children}
     </motion.h1>
@@ -140,7 +140,11 @@ export function GrowthHeroSection({
       y: 0,
       opacity: 1,
       scale: 1,
-      transition: { duration: 0.55, delay: i * 0.12, ease: [0.22, 1, 0.36, 1] as number[] },
+      transition: {
+        duration: 0.55,
+        delay: i * 0.12,
+        ease: [0.22, 1, 0.36, 1] as const,
+      },
     }),
   };
 

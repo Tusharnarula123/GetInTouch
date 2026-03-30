@@ -5,7 +5,8 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-interface FeatureShowcaseProps extends React.HTMLAttributes<HTMLDivElement> {
+interface FeatureShowcaseProps
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> {
   title: React.ReactNode;
   subtitle: string;
   images: { src: string; alt: string }[];
